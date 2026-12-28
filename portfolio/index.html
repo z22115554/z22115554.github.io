@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e33">
+<title>@z22115554｜導播 × 軟體開發作品集</title>
+<meta name="description" content="@z22115554 的作品集。聲嶼 Elitesand Pro、PPT PNG 批次匯出工具，以及 Remotion、AlaSQL、nlmod、Prettier 的開源貢獻。">
+<meta property="og:title" content="@z22115554｜導播 × 軟體開發">
+<meta property="og:description" content="從直播現場出發，開發聲嶼、簡報轉檔工具，並參與 15 個開源專案。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<style>
+:root{--ink:#101e33;--blue:#3a4fb3;--dim:#506079;--line:#ccd3da;--paper:#fafaf6;--accent:#b6fc99;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.78 Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+p,h1,h2,dl,dd,ol{margin:0}
+a{color:var(--blue);text-decoration:none;font-weight:700}
+a:focus-visible{outline:3px solid #e98341;outline-offset:4px}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+a.out:after,.pr b:after{content:" ↗";font-weight:500;font-size:.95em;white-space:pre}
+.wrap{width:min(1080px,89%);margin:auto}
+header{color:white;background:var(--ink)}
+nav,footer,.head,.links,.summary{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav{padding:23px 0;border-bottom:1px solid #ffffff30;font-size:15px}
+nav a{color:#f6f8ff}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:var(--accent);font:700 14px var(--mono);letter-spacing:.07em}
+.brand svg{width:27px;height:26px}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:4%;align-items:center;padding:58px 0 66px}
+h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px;font-size:clamp(46px,4.85vw,64px);letter-spacing:-.035em;line-height:1.25}
+h1 span{white-space:nowrap;font-size:clamp(20px,2vw,26px);color:#cfd9f3;letter-spacing:.04em}
+.intro p{margin-top:20px;color:#e2e8f5;text-wrap:pretty;max-width:30em}
+.wave{width:100%;display:block;overflow:visible}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.head{align-items:baseline;margin-bottom:16px}
+.head a,.links a{font-size:15px;white-space:nowrap}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+h2 small{font:600 16px var(--mono);color:var(--blue);letter-spacing:0;vertical-align:middle;margin-right:20px}
+h2 span{font-size:.87em;letter-spacing:-.03em;display:inline-block;margin-left:12px}
+.tech{font:600 14px/1.8 var(--mono);color:var(--dim);margin-bottom:15px}
+.lead{font-size:19px;max-width:46em}
+ol{background:#e8edfc;display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:20px 0;margin:28px 0;color:#253c8a;font-weight:700;text-align:center}
+li{position:relative}
+li:not(:last-child):after{content:"→";position:absolute;right:-.6em;color:#556ac4}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+dt{font-size:18px;font-weight:700;margin-bottom:5px}
+dd{font-size:16px;color:#394962}
+.links{justify-content:flex-start;flex-wrap:wrap;gap:10px 28px;margin-top:21px}
+strong{color:var(--blue);white-space:nowrap}
+.summary{padding:5px 0 24px;flex-wrap:wrap;gap:6px 20px}
+.summary strong{font-size:1.45em}
+time{font:13px/1.5 var(--mono);color:var(--dim)}
+.pr{display:grid;grid-template-columns:28% 1fr;gap:15px;align-items:center;padding:23px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:400}
+.pr b{font-size:19px;color:var(--blue)}
+.pr small{display:block;color:var(--dim);font-size:14px}
+.pr:hover{text-decoration:none}
+.pr:hover b{text-decoration:underline;text-underline-offset:5px}
+section:last-child{padding-bottom:20px;border-bottom:2px solid var(--ink)}
+footer{padding:26px 0 36px;font-size:15px;font-weight:700}
+@media(max-width:820px){
+.wrap{width:min(90%,680px)}.intro{grid-template-columns:1fr 33%;gap:3%;padding:42px 0}dl{gap:20px}.pr{grid-template-columns:31% 1fr}.pr b{font-size:17px}nav{gap:16px}.lead{font-size:17px}
+}
+@media(max-width:680px){
+body{font-size:16px;line-height:1.7}.wrap{width:88%}
+nav{padding:16px 0;font-size:14px;gap:14px}.brand{font-size:12px;gap:7px;letter-spacing:.02em}.brand svg{width:21px}
+.intro{display:block;position:relative;padding:32px 0 30px}
+h1{display:block;font-size:clamp(27px,8.9vw,46px)}h1 span{display:block;margin-top:6px;font-size:18px}
+.wave{position:absolute;width:35%;right:0;top:36px}
+.intro p{font-size:15px;margin-top:17px;line-height:1.85}
+section{padding:32px 0}.head{align-items:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:11px}
+h2{font-size:24px}h2 small{font-size:13px;margin-right:10px}h2 span{font-size:21px;margin-left:8px}
+.head a,.links a{font-size:14px}.head a{line-height:2.2}
+.tech{font:600 13px/1.75 Arial,sans-serif;margin-bottom:10px}
+ol{font-size:14px;grid-template-columns:repeat(2,1fr);gap:18px 0;padding:16px 0;margin:20px 0}
+li:nth-child(3){grid-row:2;grid-column:2}li:nth-child(2):after{content:"↓";right:48%;top:90%}li:nth-child(3):after{content:"←";left:-.6em;right:auto}
+dl{display:block}dl div+div{margin-top:15px}dt{font-size:16px;margin-bottom:2px}dd,.pr p{font-size:15px}
+.links{gap:12px 17px;margin-top:17px}
+.summary{padding:0 0 18px}.summary strong{font-size:1.25em}
+.pr{display:block;padding:18px 0}.pr div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin-bottom:6px}.pr small{font-size:12px}
+footer{font-size:13px;gap:5px;flex-wrap:wrap}
+}
+@media(max-width:410px){.brand{font-size:0;gap:0}.brand svg{width:26px}.head a{line-height:1.65}h2{font-size:22px}h2 span{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="主選單">
+<a class="brand" href="/" aria-label="Elitesand 首頁"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 11v6m6-12v18m6-21v24m6-18v12m6-9v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>ELITESAND</a>
+<a href="#works">作品</a><a href="#open-source">開源貢獻</a><a class="out" href="https://github.com/z22115554">GitHub</a>
+</nav>
+<div class="intro"><div><h1>@z22115554<span>導播 × 軟體開發</span></h1>
+<p>我在直播現場當導播，也開發讓主播能一個人控場的工具。從操作介面、後端串接到本機 AI 推論，我負責開發、測試與版本發布。</p></div>
+<svg class="wave" viewBox="0 0 480 172" aria-hidden="true"><g fill="none" stroke-width="3.8" stroke-linecap="round"><path stroke="#b6fc99" d="M3 84.4V87.6M9 84.0V88.0M15 83.5V88.5M21 83.4V88.6M27 83.4V88.6M33 80.6V91.4M39 78.0V94.0M45 78.1V93.9M51 80.6V91.4M57 72.5V99.5M63 67.1V104.9M69 69.0V103.0M75 78.4V93.6M81 66.3V105.7M87 59.1V112.9M93 61.9V110.1M99 74.0V98.0M105 61.6V110.4M111 48.2V123.8M117 47.6V124.4M123 63.6V108.4M129 49.5V122.5M135 24.3V147.7M141 21.3V150.7M147 46.3V125.7M153 39.5V132.5M159 6.7V165.3M165 5.0V167.0M171 36.1V135.9M177 44.9V127.1M183 15.4V156.6M189 15.9V156.1M195 42.7V129.3M201 60.7V111.3M207 40.7V131.3M213 40.7V131.3M219 56.7V115.3M225 72.9V99.1M231 59.0V113.0M237 55.4V116.6M243 62.6V109.4M249 76.7V95.3M255 61.9V110.1M261 53.2V118.8"/><path stroke="#8898ff" d="M267 56.5V115.5M273 71.6V100.4M279 57.0V115.0M285 43.3V128.7M291 45.8V126.2M297 64.5V107.5M303 54.0V118.0M309 37.3V134.7M315 39.6V132.4M321 59.8V112.2M327 57.4V114.6M333 41.1V130.9M339 42.9V129.1M345 60.6V111.4M351 65.6V106.4M357 52.6V119.4M363 53.4V118.6M369 65.6V106.4M375 73.4V98.6M381 63.1V108.9M387 61.3V110.7M393 68.1V103.9M399 76.7V95.3M405 65.6V106.4M411 61.9V110.1M417 67.8V104.2M423 79.2V92.8M429 71.7V100.3M435 71.1V100.9M441 76.1V95.9M447 82.0V90.0M453 81.2V90.8M459 81.6V90.4M465 83.0V89.0M471 84.2V87.8M477 84.2V87.8"/></g></svg>
+</div></div></header>
+<main class="wrap">
+<section id="works">
+<div class="head"><h2><small>01</small>聲嶼<span>Elitesand Pro</span></h2><a class="out" href="https://github.com/z22115554/elitesand-pro">專案介紹</a></div>
+<p class="tech">Electron · Node.js · Express · Socket.IO · ONNX Runtime Web</p><p class="lead">主播確認 Twitch 點歌後，聲嶼會自動排歌，播放時同步把歌詞送到 OBS。</p>
+<ol aria-label="點歌流程"><li>Twitch 點歌</li><li>主播確認</li><li>下載與排歌</li><li>OBS 歌詞同步</li></ol>
+<dl><div><dt>跨裝置控制</dt><dd>主播用手機切歌，Node.js 伺服器透過 Socket.IO 同步更新桌面控制台和 OBS 畫面。</dd></div>
+<div><dt>本機 AI 人聲分離</dt><dd>實驗功能可把伴奏送進 OBS，人聲留給主播監聽。GPU 不可用時改由 CPU 執行。</dd></div>
+<div><dt>斷線與重啟復原</dt><dd>點歌請求先存到本機，連線中斷時自動重連。即使重啟程式，也能找回還沒處理的點歌。</dd></div></dl>
+<div class="links"><a class="out" href="https://github.com/z22115554/elitesand-pro/blob/main/public/controller.html">手機介面原始碼</a>
+<a class="out" href="https://github.com/z22115554/elitesand-pro/blob/main/server/index.js">後端程式碼</a>
+<a class="out" href="https://github.com/z22115554/elitesand-pro/releases">版本紀錄</a></div></section>
+<section>
+<div class="head"><h2><small>02</small>PPT PNG 批次匯出工具</h2><a class="out" href="https://github.com/z22115554/PPT-To-PNG">查看專案</a></div>
+<p class="tech">.NET 8 · WPF · Windows</p><p class="lead">從多份簡報挑出需要的頁面，一次匯出成 PNG。為了讓大量縮圖也能順暢捲動，我讓介面只建立可見範圍的縮圖。測試 <strong>3,010 張</strong>投影片時，畫面只需建立 <strong>25～33 個</strong>縮圖元件。</p>
+</section>
+<section id="open-source">
+<div class="head"><h2><small>03</small>開源貢獻精選</h2><a class="out" href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Az22115554+-user%3Az22115554&amp;type=pullrequests">查看合併紀錄</a></div>
+<div class="summary"><p><strong>18</strong> 筆 PR 已合併，涵蓋 <strong>15</strong> 個外部開源專案</p><time datetime="2026-12-28">截至 2026.12.28</time></div>
+<a class="pr" href="https://github.com/remotion-dev/remotion/pull/13060"><div><b>Remotion #13060</b><small>TypeScript · 打包工具</small></div><p>修正 Windows 打包時複製目錄連結引發的權限錯誤，並加入回歸測試，確認複製後仍能透過連結讀取素材。</p></a>
+<a class="pr" href="https://github.com/AlaSQL/alasql/pull/3364"><div><b>AlaSQL #3364</b><small>JavaScript · 資料庫</small></div><p>修正陣列資料誤寫入資料庫的問題。新增的 <strong>6 項回歸測試</strong>在修正前全數失敗，修正後全數通過。</p></a>
+<a class="pr" href="https://github.com/gwmod/nlmod/pull/624"><div><b>nlmod #624</b><small>Python · 地理資料</small></div><p>修正矩形網格的縮放與旋轉順序。AHN4 範例中，能取得有效高程的網格從 <strong>11/20 增至 20/20</strong>。</p></a>
+<a class="pr" href="https://github.com/prettier/prettier/pull/20463"><div><b>Prettier #20463</b><small>外掛開發文件</small></div><p>撰寫外掛註解處理指南，示範如何保留空區塊內的註解，並在主分支及 3.9.10 版驗證範例。</p></a>
+</section>
+</main><footer class="wrap"><span>@z22115554 · AI 應用與全端開發</span><a class="out" href="https://github.com/z22115554">github.com/z22115554</a></footer>
+</body></html>
